@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BK FRIENDLY — Ruang Aman untuk Bertumbuh</title>
+
+  <style>
+    :root {
+      --blue: #dff3ff;
+      --purple: #eee5ff;
+      --pink: #ffe5f0;
+      --yellow: #fff3c4;
+      --primary: #6b63c8;
+      --primary-dark: #5149a8;
+      --text: #303047;
+      --muted: #68677d;
+      --border: #e6e1f3;
+      --shadow: 0 8px 28px #44336618;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255,255,255,.95);
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 14px #00000010;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      background: var(--primary);
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-dark); }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #f4c84c;
+      outline-offset: 2px;
+    }
+
+    .nav-btn {
+      background: #f1efff;
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    main {
+      width: min(1000px, 92%);
+      margin: 28px auto 50px;
+    }
+
+    .panel {
+      display: none;
+      background: rgba(255,255,255,.97);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.active { display: block; }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    h3 { color: var(--primary-dark); }
+    p { line-height: 1.65; }
+    .muted { color: var(--muted); }
+
+    .hero {
+      background: linear-gradient(120deg, #e5f6ff, #f2eaff, #fff0f5);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 { margin-bottom: 8px; }
+
+    .notice {
+      background: var(--yellow);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9d5ee;
+      border-radius: 10px;
+      font: inherit;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-actions { margin-top: 16px; }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .category-card {
+      text-align: left;
+      color: var(--text);
+      background: white;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 15px #4433660d;
+      min-height: 120px;
+    }
+
+    .category-card span {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .category-card strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .category-card small {
+      color: var(--muted);
+      line-height: 1.4;
+      font-weight: normal;
+    }
+
+    .category-card.active {
+      border-color: var(--primary);
+      background: #f7f5ff;
+    }
+
+    .article-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .article-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: white;
+    }
+
+    .article-card h3 { margin: 10px 0; }
+
+    .tag {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--primary-dark);
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: bold;
+    }
+
+    .article-content {
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #fbfaff;
+      border: 1px solid var(--border);
+    }
+
+    .article-content ul,
+    .article-content ol {
+      line-height: 1.8;
+      padding-left: 24px;
+    }
+
+    .article-content[hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .entry {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0;
+      background: #fff;
+    }
+
+    .entry small { color: var(--muted); }
+    .entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .entry h3 { margin: 0 0 8px; }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .danger { background: #d95b75; }
+    .secondary { background: #777; }
+    .empty { color: var(--muted); padding: 14px 0; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #5d5b74;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 760px) {
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .article-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      header { align-items: flex-start; }
+      nav { width: 100%; }
+      nav button { flex: 1 1 42%; padding: 10px; }
+      .panel { padding: 18px; }
+      .hero { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌈 BK FRIENDLY</h1>
+
+    <nav aria-label="Navigasi utama">
+      <button class="nav-btn active" data-panel="home">Beranda</button>
+      <button class="nav-btn" data-panel="konsultasi">Konsultasi BK</button>
+      <button class="nav-btn" data-panel="refleksi">Ruang Refleksi</button>
+      <button class="nav-btn" data-panel="pustaka">Materi BK</button>
+      <button class="nav-btn" data-panel="dashboard">Dashboard BK</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="home" class="panel active">
+      <div class="hero">
+        <h2>Hai, Sobat BK! 👋</h2>
+        <p>
+          Selamat datang di BK FRIENDLY, ruang aman untuk bercerita,
+          mengenali diri, belajar, dan merencanakan masa depan.
+        </p>
+        <p>
+          Pilih layanan yang kamu butuhkan. Kamu bisa membaca materi,
+          menulis refleksi, atau mengirim konsultasi.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        <button class="category-card" data-go="konsultasi">
+          <span>💬</span>
+          <strong>Konsultasi BK</strong>
+          <small>Ceritakan hal yang ingin kamu bahas.</small>
+        </button>
+
+        <button class="category-card" data-go="refleksi">
+          <span>🌷</span>
+          <strong>Ruang Refleksi</strong>
+          <small>Kenali perasaan dan pengalamanmu.</small>
+        </button>
+
+        <button class="category-card" data-go="pustaka">
+          <span>📚</span>
+          <strong>Materi BK</strong>
+          <small>Baca panduan untuk keseharian siswa SMP.</small>
+        </button>
+      </div>
+
+      <div class="notice">
+        <strong>Catatan privasi:</strong>
+        Pada versi ini, kiriman disimpan di browser/perangkat yang digunakan.
+        Data tidak otomatis terkirim ke guru BK atau tersinkron ke perangkat lain.
+        Hindari menulis informasi yang sangat pribadi pada perangkat bersama.
+      </div>
+    </section>
+
+    <!-- KONSULTASI BK -->
+    <section id="konsultasi" class="panel">
+      <h2>💬 Ruang Konsultasi BK</h2>
+      <p>
+        Ceritakan hal yang ingin kamu konsultasikan kepada guru BK.
+        Kamu bisa menggunakan nama atau inisial.
+      </p>
+
+      <form id="consultForm">
+        <label for="consultName">Nama atau inisial</label>
+        <input id="consultName" required maxlength="80"
+               placeholder="Nama atau inisial kamu">
+
+        <label for="consultClass">Kelas</label>
+        <select id="consultClass" required>
+          <option value="">Pilih kelas</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+        </select>
+
+        <label for="consultTopic">Topik konsultasi</label>
+        <select id="consultTopic" required>
+          <option value="">Pilih topik</option>
+          <option>Belajar dan nilai</option>
+          <option>Teman dan pergaulan</option>
+          <option>Keluarga</option>
+          <option>Perasaan atau diri sendiri</option>
+          <option>Lainnya</option>
+        </select>
+
+        <label for="consultMessage">Ceritakan yang ingin dibahas</label>
+        <textarea id="consultMessage" required maxlength="3000"
+                  placeholder="Tuliskan ceritamu di sini..."></textarea>
+
+        <div class="form-actions">
+          <button type="submit">Kirim Konsultasi</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RUANG REFLEKSI -->
+    <section id="refleksi" class="panel">
+      <h2>🌷 Ruang Refleksi</h2>
+      <p>
+        Luangkan waktu sejenak untuk mengenali perasaan dan pengalamanmu hari ini.
+      </p>
+
+      <form id="reflectionForm">
+        <label for="reflectionName">Nama atau inisial</label>
+        <input id="reflectionName" required maxlength="80"
+               placeholder="Nama atau inisial kamu">
+
+        <label for="reflectionClass">Kelas</label>
+        <select id="reflectionClass" required>
+          <option value="">Pilih kelas</option>
+          <option>7</option>
+          <option>8</option>
+          <option>9</option>
+        </select>
+
+        <label for="reflectionMood">Bagaimana perasaanmu hari ini?</label>
+        <select id="reflectionMood" required>
+          <option value="">Pilih perasaan</option>
+          <option>😊 Senang</option>
+          <option>😌 Tenang</option>
+          <option>😐 Biasa saja</option>
+          <option>😟 Cemas</option>
+          <option>😢 Sedih</option>
+          <option>😠 Kesal</option>
+        </select>
+
+        <label for="reflectionMessage">Apa yang ingin kamu refleksikan hari ini?</label>
+        <textarea id="reflectionMessage" required maxlength="3000"
+                  placeholder="Apa yang terjadi? Apa yang kamu rasakan? Apa yang kamu butuhkan?"></textarea>
+
+        <div class="form-actions">
+          <button type="submit">Simpan Refleksi</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- MATERI BK -->
+    <section id="pustaka" class="panel">
+      <h2>📚 Materi BK</h2>
+      <h3>Pustaka Materi Bimbingan &amp; Konseling</h3>
+      <p>
+        Pilih kategori bimbingan pribadi, sosial, belajar, atau karier untuk
+        membaca panduan ringkas dan langkah praktis yang dekat dengan
+        keseharian siswa SMP.
+      </p>
+
+      <div class="category-grid" id="materiKategori">
+        <button class="category-card active" data-materi-kategori="pribadi">
+          <span>🌱</span>
+          <strong>Bimbingan Pribadi</strong>
+          <small>Mengenal diri, emosi, dan kebiasaan positif.</small>
+        </button>
+
+        <button class="category-card" data-materi-kategori="belajar">
+          <span>📖</span>
+          <strong>Bimbingan Belajar</strong>
+          <small>Strategi belajar, waktu, dan persiapan ujian.</small>
+        </button>
+
+        <button class="category-card" data-materi-kategori="sosial">
+          <span>🤝</span>
+          <strong>Bimbingan Sosial</strong>
+          <small>Persahabatan, komunikasi, dan perundungan.</small>
+        </button>
+
+        <button class="category-card" data-materi-kategori="kerja">
+          <span>🚀</span>
+          <strong>Bimbingan Kerja/Karier</strong>
+          <small>Minat, kemampuan, dan pilihan masa depan.</small>
+        </button>
+      </div>
+
+      <div id="daftarMateri" class="article-list"></div>
+
+      <article id="isiMateri" class="article-content" hidden>
+        <button type="button" class="secondary" id="kembaliMateri">
+          ← Kembali ke daftar materi
+        </button>
+        <div id="kontenMateri"></div>
+      </article>
+    </section>
+
+    <!-- DASHBOARD BK -->
+    <section id="dashboard" class="panel">
+      <h2>🔐 Dashboard BK</h2>
+
+      <div id="loginArea">
+        <p>Masuk untuk melihat kiriman Konsultasi BK dan Ruang Refleksi.</p>
+
+        <form id="loginForm">
+          <label for="adminId">ID Admin</label>
+          <input id="adminId" required autocomplete="username">
+
+          <label for="adminPassword">Kata sandi</label>
+          <input id="adminPassword" type="password" required
+                 autocomplete="current-password">
+
+          <div class="form-actions">
+            <button type="submit">Masuk</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="dashboardArea" hidden>
+        <p class="notice">
+          Kiriman Konsultasi BK dan Ruang Refleksi ditampilkan bersama di bawah ini.
+        </p>
+
+        <div class="actions">
+          <button id="exportButton">Ekspor CSV</button>
+          <button class="secondary" id="logoutButton">Keluar</button>
+        </div>
+
+        <div id="entries"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>BK FRIENDLY • Teman bertumbuh, tempat bercerita 💜</footer>
+
+  <script>
+    const STORAGE_KEY = "bkFriendlyDataSiswa";
+    const ADMIN_ID = "bkadmin";
+    const ADMIN_PASSWORD = "BK12345";
+
+    // ---------------------------------
+    // DATA MATERI BK
+    // ---------------------------------
+
+    const materiBK = {
+      pribadi: [
+        {
+          judul: "Mengenali Diri dan Potensi",
+          ringkasan: "Mengenal kelebihan, minat, dan hal yang ingin dikembangkan.",
+          pengantar: "Mengenali diri membantu kita memahami apa yang disukai, apa yang dianggap penting, dan kemampuan apa yang ingin dikembangkan. Setiap siswa memiliki keunikan. Tidak perlu membandingkan seluruh diri kita dengan orang lain.",
+          materi: [
+            "Minat adalah kegiatan atau bidang yang membuat kita tertarik dan ingin tahu lebih banyak.",
+            "Kemampuan adalah hal yang dapat kita lakukan dan terus dilatih, misalnya menggambar, olahraga, berbicara, atau memecahkan soal.",
+            "Nilai diri adalah hal yang dianggap penting, seperti kejujuran, tanggung jawab, kepedulian, atau keberanian.",
+            "Kelebihan bukan hanya nilai akademik. Sikap mau membantu, tekun, dan mampu mendengarkan juga merupakan kekuatan."
+          ],
+          langkah: [
+            "Tuliskan tiga kegiatan yang kamu sukai.",
+            "Tuliskan tiga hal yang menurutmu bisa kamu lakukan dengan baik.",
+            "Tanyakan kepada orang tepercaya tentang satu kelebihan yang mereka lihat pada dirimu.",
+            "Pilih satu kemampuan yang ingin kamu latih minggu ini."
+          ],
+          latihan: "Aku merasa senang saat ___. Salah satu kekuatanku adalah ___. Hal yang ingin aku kembangkan adalah ___."
+        },
+        {
+          judul: "Mengenali dan Mengelola Emosi",
+          ringkasan: "Memahami perasaan dan memilih respons yang aman.",
+          pengantar: "Senang, sedih, marah, takut, dan cemas adalah perasaan yang wajar. Kita tidak selalu bisa memilih perasaan yang muncul, tetapi kita bisa belajar memilih tindakan setelahnya.",
+          materi: [
+            "Emosi dapat memberi petunjuk tentang kebutuhan kita. Rasa lelah, misalnya, bisa menjadi tanda bahwa kita perlu beristirahat.",
+            "Memberi nama pada perasaan membantu kita memahami apa yang sedang terjadi.",
+            "Mengelola emosi bukan berarti memendam atau berpura-pura tidak merasakan apa pun.",
+            "Jika perasaan sangat berat, berlangsung lama, atau mengganggu kegiatan sehari-hari, mintalah bantuan orang dewasa tepercaya atau guru BK."
+          ],
+          langkah: [
+            "Berhenti sejenak sebelum merespons.",
+            "Tarik napas perlahan beberapa kali.",
+            "Sebutkan perasaan yang sedang muncul dan kemungkinan penyebabnya.",
+            "Pilih tindakan aman, seperti menulis jurnal, beristirahat, berbicara dengan orang tepercaya, atau meminta bantuan."
+          ],
+          latihan: "Saat ini aku merasa ___. Mungkin penyebabnya ___. Hal aman yang bisa kulakukan adalah ___."
+        },
+        {
+          judul: "Membangun Percaya Diri",
+          ringkasan: "Berani mencoba, belajar dari kesalahan, dan menghargai usaha.",
+          pengantar: "Percaya diri bukan berarti tidak pernah takut atau selalu berhasil. Percaya diri adalah kesediaan untuk mencoba, belajar, dan menerima bahwa setiap orang memiliki proses perkembangan yang berbeda.",
+          materi: [
+            "Kesalahan adalah bagian dari proses belajar, bukan bukti bahwa kita tidak mampu.",
+            "Membandingkan diri terus-menerus dengan orang lain dapat membuat kita lupa melihat perkembangan sendiri.",
+            "Target kecil dan realistis membantu kita membangun keberanian secara bertahap.",
+            "Meminta bantuan bukan tanda kelemahan; itu salah satu cara untuk belajar."
+          ],
+          langkah: [
+            "Ingat satu hal yang pernah kamu pelajari meskipun awalnya terasa sulit.",
+            "Pilih satu tantangan kecil, seperti bertanya di kelas atau mencoba kegiatan baru.",
+            "Ubah pikiran “aku pasti gagal” menjadi “aku akan mencoba dan belajar”.",
+            "Apresiasi usaha yang sudah dilakukan, bukan hanya hasil akhirnya."
+          ],
+          latihan: "Satu hal yang ingin kucoba adalah ___. Langkah pertamaku adalah ___."
+        }
+      ],
+
+      belajar: [
+        {
+          judul: "Mengatur Waktu Belajar",
+          ringkasan: "Membuat jadwal yang realistis dan tetap menyediakan waktu istirahat.",
+          pengantar: "Jadwal belajar membantu kita mengetahui apa yang perlu dikerjakan dan kapan memulainya. Jadwal yang baik tidak harus penuh; jadwal yang baik adalah jadwal yang bisa dijalankan.",
+          materi: [
+            "Tugas besar terasa lebih mudah jika dibagi menjadi beberapa bagian kecil.",
+            "Menentukan prioritas membantu kita mengerjakan hal yang paling penting atau paling dekat tenggatnya.",
+            "Istirahat, tidur cukup, makan, dan bergerak juga mendukung proses belajar.",
+            "Jadwal dapat disesuaikan jika ada kegiatan keluarga, sekolah, atau kebutuhan lain."
+          ],
+          langkah: [
+            "Catat tugas, ulangan, dan kegiatan penting untuk minggu ini.",
+            "Pilih satu tugas yang paling penting atau paling dekat tenggatnya.",
+            "Bagi tugas menjadi langkah kecil, misalnya membaca dua halaman atau mengerjakan lima soal.",
+            "Tentukan waktu mulai dan waktu istirahat.",
+            "Periksa jadwal di akhir hari dan sesuaikan jika diperlukan."
+          ],
+          latihan: "Tugas yang akan kukerjakan adalah ___. Langkah kecil pertamaku ___. Aku akan mulai pada pukul ___."
+        },
+        {
+          judul: "Cara Belajar yang Lebih Efektif",
+          ringkasan: "Mencoba strategi belajar aktif, bukan hanya membaca berulang kali.",
+          pengantar: "Setiap siswa dapat menemukan cara belajar yang cocok. Belajar aktif—seperti menjelaskan kembali, berlatih soal, atau membuat pertanyaan—dapat membantu kita mengetahui bagian yang sudah dipahami dan yang masih perlu dipelajari.",
+          materi: [
+            "Membaca saja belum tentu membuat kita memahami isi materi.",
+            "Menjelaskan materi dengan kata-kata sendiri membantu memeriksa pemahaman.",
+            "Latihan soal dapat membantu mengenali bagian yang masih membingungkan.",
+            "Belajar sedikit demi sedikit secara teratur dapat lebih mudah dijalankan daripada menumpuk semua materi menjelang ujian."
+          ],
+          langkah: [
+            "Baca satu bagian materi dan tandai ide utamanya.",
+            "Tutup buku lalu coba jelaskan kembali dengan kata-katamu sendiri.",
+            "Kerjakan beberapa soal atau buat pertanyaan dari materi tersebut.",
+            "Periksa jawaban dan catat bagian yang belum dipahami.",
+            "Tanyakan bagian yang sulit kepada guru atau teman belajar."
+          ],
+          latihan: "Pilih satu pelajaran. Tuliskan satu hal yang sudah kamu pahami dan satu pertanyaan yang masih ingin kamu tanyakan."
+        },
+        {
+          judul: "Menghadapi Ulangan dan Rasa Cemas",
+          ringkasan: "Persiapan bertahap dan cara menenangkan diri sebelum ujian.",
+          pengantar: "Merasa gugup sebelum ulangan adalah hal yang bisa terjadi. Persiapan yang teratur dan kebiasaan menenangkan diri dapat membantu kita menghadapi ujian dengan lebih siap.",
+          materi: [
+            "Rasa cemas tidak selalu berarti kita belum siap. Kadang tubuh sedang merespons situasi yang dianggap penting.",
+            "Belajar bertahap memberi kesempatan untuk memahami materi dan bertanya.",
+            "Tidur cukup dan menyiapkan perlengkapan lebih awal dapat mengurangi kerepotan menjelang ujian.",
+            "Nilai ulangan adalah salah satu informasi tentang proses belajar, bukan ukuran seluruh nilai diri kita."
+          ],
+          langkah: [
+            "Buat daftar materi yang akan diujikan.",
+            "Tandai materi yang sudah dikuasai dan yang perlu diulang.",
+            "Belajar dalam sesi singkat dan selingi dengan istirahat.",
+            "Siapkan alat tulis dan kebutuhan ujian pada malam sebelumnya.",
+            "Sebelum mulai, tarik napas perlahan dan baca instruksi dengan teliti."
+          ],
+          latihan: "Materi yang paling perlu kuulang adalah ___. Aku bisa meminta bantuan kepada ___ jika belum paham."
+        }
+      ],
+
+      sosial: [
+        {
+          judul: "Persahabatan yang Sehat",
+          ringkasan: "Membangun pertemanan yang saling menghargai dan memberi rasa aman.",
+          pengantar: "Persahabatan yang sehat membuat kita merasa dihargai dan aman menjadi diri sendiri. Teman tidak harus selalu setuju, tetapi perlu menghormati batasan dan perasaan satu sama lain.",
+          materi: [
+            "Teman yang baik mau mendengarkan dan tidak merendahkan.",
+            "Perbedaan pendapat bisa dibicarakan tanpa menghina atau mengancam.",
+            "Setiap orang berhak memiliki batasan pribadi dan boleh mengatakan tidak pada hal yang membuatnya tidak nyaman.",
+            "Meminta maaf dan memperbaiki tindakan dapat membantu memulihkan hubungan."
+          ],
+          langkah: [
+            "Dengarkan teman tanpa langsung memotong pembicaraan.",
+            "Gunakan kata-kata yang jelas dan sopan saat menyampaikan pendapat.",
+            "Hormati keputusan dan batasan teman.",
+            "Jika terjadi konflik, bicarakan saat semua pihak lebih tenang.",
+            "Jika masalah tidak selesai atau terasa tidak aman, mintalah bantuan orang dewasa tepercaya."
+          ],
+          latihan: "Satu tindakan yang bisa kulakukan agar teman merasa dihargai adalah ___."
+        },
+        {
+          judul: "Komunikasi Asertif",
+          ringkasan: "Menyampaikan pikiran dan perasaan dengan jelas tanpa menyakiti.",
+          pengantar: "Komunikasi asertif adalah cara menyampaikan pendapat, perasaan, atau batasan dengan jujur dan tetap menghormati orang lain. Kita bisa tegas tanpa harus kasar.",
+          materi: [
+            "Komunikasi pasif membuat kita sulit menyampaikan kebutuhan.",
+            "Komunikasi agresif dapat menyakiti atau menekan orang lain.",
+            "Komunikasi asertif berusaha menyampaikan pesan secara jelas, sopan, dan bertanggung jawab.",
+            "Kalimat yang dimulai dengan “Aku merasa...” dapat membantu menjelaskan perasaan tanpa langsung menyalahkan."
+          ],
+          langkah: [
+            "Jelaskan situasi secara singkat dan tanpa mengejek.",
+            "Sampaikan perasaan atau kebutuhan dengan kalimat “Aku merasa...” atau “Aku membutuhkan...”.",
+            "Sebutkan permintaan yang jelas dan masuk akal.",
+            "Dengarkan tanggapan orang lain dan cari solusi yang aman."
+          ],
+          latihan: "Coba susun kalimat: “Aku merasa ___ ketika ___. Aku berharap kita bisa ___.”"
+        },
+        {
+          judul: "Mengenali dan Menghadapi Perundungan",
+          ringkasan: "Memahami perundungan dan mencari bantuan dengan aman.",
+          pengantar: "Perundungan dapat berupa tindakan menyakiti, merendahkan, mengancam, atau mengucilkan yang terjadi berulang atau melibatkan ketimpangan kekuatan. Jika seseorang merasa takut atau dirugikan, jangan menganggapnya sekadar bercanda.",
+          materi: [
+            "Perundungan dapat terjadi secara langsung maupun melalui pesan dan media sosial.",
+            "Orang yang mengalami perundungan tidak pantas disalahkan atas tindakan pelaku.",
+            "Membalas dengan ancaman atau kekerasan dapat membuat situasi semakin berbahaya.",
+            "Mencari bantuan orang dewasa adalah langkah berani dan tepat."
+          ],
+          langkah: [
+            "Utamakan keselamatan dan menjauh dari situasi berbahaya jika memungkinkan.",
+            "Ceritakan kejadian kepada guru BK, wali kelas, keluarga, atau orang dewasa tepercaya.",
+            "Jika terjadi secara daring, simpan bukti yang aman dan laporkan akun atau konten tersebut.",
+            "Jika melihat teman dirundung, dukung teman dengan aman dan ajak mencari bantuan.",
+            "Jika ada ancaman langsung atau bahaya, segera cari bantuan orang dewasa dan layanan darurat setempat."
+          ],
+          latihan: "Tuliskan dua orang dewasa tepercaya yang bisa kamu hubungi saat membutuhkan bantuan."
+        }
+      ],
+
+      kerja: [
+        {
+          judul: "Mengenali Minat dan Kemampuan",
+          ringkasan: "Menghubungkan hal yang disukai dengan kemampuan yang ingin dikembangkan.",
+          pengantar: "Bimbingan kerja atau karier membantu siswa mengenal diri dan mengeksplorasi pilihan masa depan. Saat SMP, kamu belum harus menentukan satu pekerjaan untuk selamanya. Yang penting adalah mulai mengenal minat, kemampuan, dan pilihan yang tersedia.",
+          materi: [
+            "Minat adalah bidang atau kegiatan yang membuat kita tertarik dan ingin tahu lebih banyak.",
+            "Kemampuan dapat berkembang melalui latihan, pengalaman, dan dukungan.",
+            "Pekerjaan memiliki tugas, lingkungan, dan keterampilan yang berbeda-beda.",
+            "Pilihan karier dapat berubah seiring bertambahnya pengalaman dan pengetahuan."
+          ],
+          langkah: [
+            "Tuliskan pelajaran dan kegiatan yang paling kamu sukai.",
+            "Catat kemampuan yang ingin kamu latih, termasuk kemampuan bekerja sama dan berkomunikasi.",
+            "Cari tahu beberapa pekerjaan yang berkaitan dengan minatmu.",
+            "Tanyakan kepada orang dewasa tepercaya tentang pengalaman dan keterampilan yang dibutuhkan dalam pekerjaannya.",
+            "Coba kegiatan sekolah atau proyek sederhana untuk mengeksplorasi minat."
+          ],
+          latihan: "Tiga kegiatan yang kusukai adalah ___. Satu bidang yang ingin kuketahui lebih jauh adalah ___."
+        },
+        {
+          judul: "Mengenal Dunia Kerja",
+          ringkasan: "Memahami tugas, keterampilan, dan sikap yang dibutuhkan dalam pekerjaan.",
+          pengantar: "Dunia kerja terdiri dari banyak bidang dan jenis pekerjaan. Selain pengetahuan khusus, banyak pekerjaan membutuhkan keterampilan umum seperti komunikasi, tanggung jawab, kerja sama, pemecahan masalah, dan kemauan belajar.",
+          materi: [
+            "Setiap pekerjaan memiliki tugas dan tanggung jawab yang berbeda.",
+            "Keterampilan teknis berkaitan dengan tugas khusus, sedangkan keterampilan umum berguna di banyak bidang.",
+            "Sikap seperti jujur, disiplin, menghargai orang lain, dan bertanggung jawab penting dalam kegiatan kerja.",
+            "Informasi pekerjaan sebaiknya diperoleh dari sumber tepercaya dan pengalaman yang aman."
+          ],
+          langkah: [
+            "Pilih satu pekerjaan yang membuatmu penasaran.",
+            "Cari tahu tugas sehari-hari dan keterampilan yang dibutuhkan.",
+            "Catat pelajaran atau kegiatan yang dapat membantumu mengenal bidang tersebut.",
+            "Diskusikan informasi yang kamu temukan dengan keluarga atau guru BK.",
+            "Ingat bahwa mengenal pekerjaan adalah proses eksplorasi, bukan keputusan yang harus dibuat sekarang."
+          ],
+          latihan: "Pekerjaan yang ingin kuketahui adalah ___. Tiga hal yang ingin kutanyakan tentang pekerjaan itu adalah ___."
+        },
+        {
+          judul: "Merencanakan Pendidikan Setelah SMP",
+          ringkasan: "Mengenal pilihan pendidikan dan membuat rencana awal.",
+          pengantar: "Merencanakan pendidikan setelah SMP dapat dimulai dengan mengumpulkan informasi dan berdiskusi dengan orang yang tepercaya. Pilihan yang tepat mempertimbangkan minat, kebutuhan, kondisi keluarga, serta informasi resmi yang tersedia.",
+          materi: [
+            "Ada berbagai jalur pendidikan setelah SMP. Informasi tentang pilihan dan persyaratannya dapat berubah, jadi periksa sumber resmi.",
+            "Pilihan sekolah sebaiknya tidak hanya didasarkan pada ajakan teman atau anggapan bahwa satu jalur pasti lebih baik.",
+            "Diskusi dengan keluarga, guru, dan guru BK dapat membantu memahami pilihan.",
+            "Rencana dapat diperbarui saat kamu memperoleh informasi atau pengalaman baru."
+          ],
+          langkah: [
+            "Cari tahu pilihan pendidikan setelah SMP melalui sumber resmi.",
+            "Catat hal yang penting bagimu, seperti bidang yang ingin dipelajari, lokasi, dan dukungan yang tersedia.",
+            "Diskusikan pilihan dengan keluarga dan guru BK.",
+            "Periksa persyaratan, jadwal, dan informasi penerimaan dari sumber resmi.",
+            "Buat rencana awal serta pilihan alternatif jika diperlukan."
+          ],
+          latihan: "Satu pilihan pendidikan yang ingin kupelajari adalah ___. Informasi yang masih perlu kucari adalah ___."
+        }
+      ]
+    };
+
+    const namaKategoriMateri = {
+      pribadi: "Bimbingan Pribadi",
+      belajar: "Bimbingan Belajar",
+      sosial: "Bimbingan Sosial",
+      kerja: "Bimbingan Kerja/Karier"
+    };
+
+    // ---------------------------------
+    // NAVIGASI
+    // ---------------------------------
+
+    function showPanel(panelId) {
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === panelId);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.panel === panelId);
+      });
+
+      if (panelId === "dashboard" &&
+          sessionStorage.getItem("bkLoggedIn") === "true") {
+        showDashboard();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      button.addEventListener("click", () => showPanel(button.dataset.panel));
+    });
+
+    document.querySelectorAll("[data-go]").forEach(button => {
+      button.addEventListener("click", () => showPanel(button.dataset.go));
+    });
+
+    // ---------------------------------
+    // PENYIMPANAN KONSULTASI & REFLEKSI
+    // ---------------------------------
+
+    function getEntries() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEntry(entry) {
+      const entries = getEntries();
+      entries.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function makeEntry(type, name, studentClass, topic, message) {
+      return {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+        type,
+        name,
+        studentClass,
+        topic,
+        message,
+        createdAt: new Date().toLocaleString("id-ID")
+      };
+    }
+
+    document.getElementById("consultForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      saveEntry(makeEntry(
+        "Konsultasi BK",
+        document.getElementById("consultName").value.trim(),
+        document.getElementById("consultClass").value,
+        document.getElementById("consultTopic").value,
+        document.getElementById("consultMessage").value.trim()
+      ));
+
+      this.reset();
+      alert("Konsultasi berhasil disimpan.");
+    });
+
+    document.getElementById("reflectionForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      saveEntry(makeEntry(
+        "Ruang Refleksi",
+        document.getElementById("reflectionName").value.trim(),
+        document.getElementById("reflectionClass").value,
+        document.getElementById("reflectionMood").value,
+        document.getElementById("reflectionMessage").value.trim()
+      ));
+
+      this.reset();
+      alert("Refleksi berhasil disimpan.");
+    });
+
+    // ---------------------------------
+    // FITUR MATERI BK
+    // ---------------------------------
+
+    function buatElemen(tag, teks, className) {
+      const el = document.createElement(tag);
+      if (teks !== undefined) el.textContent = teks;
+      if (className) el.className = className;
+      return el;
+    }
+
+    function tampilkanDaftarMateri(kategori) {
+      document.querySelectorAll("[data-materi-kategori]").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.materiKategori === kategori
+        );
+      });
+
+      const daftar = document.getElementById("daftarMateri");
+      const isi = document.getElementById("isiMateri");
+
+      daftar.hidden = false;
+      isi.hidden = true;
+      daftar.replaceChildren();
+
+      materiBK[kategori].forEach((materi, index) => {
+        const kartu = buatElemen("article", undefined, "article-card");
+        const tag = buatElemen("span", namaKategoriMateri[kategori], "tag");
+        const judul = buatElemen("h3", materi.judul);
+        const ringkasan = buatElemen("p", materi.ringkasan);
+        const tombol = buatElemen("button", "Baca Materi");
+
+        tombol.type = "button";
+        tombol.addEventListener("click", () => bukaMateri(kategori, index));
+
+        kartu.append(tag, judul, ringkasan, tombol);
+        daftar.appendChild(kartu);
+      });
+    }
+
+    function bukaMateri(kategori, index) {
+      const materi = materiBK[kategori][index];
+      const daftar = document.getElementById("daftarMateri");
+      const isi = document.getElementById("isiMateri");
+      const konten = document.getElementById("kontenMateri");
+
+      konten.replaceChildren();
+
+      konten.appendChild(
+        buatElemen("span", namaKategoriMateri[kategori], "tag")
+      );
+      konten.appendChild(buatElemen("h2", materi.judul));
+      konten.appendChild(buatElemen("p", materi.pengantar));
+      konten.appendChild(buatElemen("h3", "Materi"));
+
+      const daftarMateri = document.createElement("ul");
+      materi.materi.forEach(teks => {
+        daftarMateri.appendChild(buatElemen("li", teks));
+      });
+      konten.appendChild(daftarMateri);
+
+      konten.appendChild(buatElemen("h3", "Langkah Praktis"));
+
+      const daftarLangkah = document.createElement("ol");
+      materi.langkah.forEach(teks => {
+        daftarLangkah.appendChild(buatElemen("li", teks));
+      });
+      konten.appendChild(daftarLangkah);
+
+      konten.appendChild(buatElemen("h3", "Yuk, Coba Refleksikan"));
+      konten.appendChild(buatElemen("p", materi.latihan));
+
+      daftar.hidden = true;
+      isi.hidden = false;
+      isi.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll("[data-materi-kategori]").forEach(button => {
+      button.addEventListener("click", () => {
+        tampilkanDaftarMateri(button.dataset.materiKategori);
+      });
+    });
+
+    document.getElementById("kembaliMateri").addEventListener("click", () => {
+      document.getElementById("isiMateri").hidden = true;
+      document.getElementById("daftarMateri").hidden = false;
+      document.getElementById("daftarMateri").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    tampilkanDaftarMateri("pribadi");
+
+    // ---------------------------------
+    // DASHBOARD BK
+    // ---------------------------------
+
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("adminId").value;
+      const password = document.getElementById("adminPassword").value;
+
+      if (id === ADMIN_ID && password === ADMIN_PASSWORD) {
+        sessionStorage.setItem("bkLoggedIn", "true");
+        showDashboard();
+      } else {
+        alert("ID admin atau kata sandi salah.");
+      }
+    });
+
+    function showDashboard() {
+      document.getElementById("loginArea").hidden = true;
+      document.getElementById("dashboardArea").hidden = false;
+
+      const container = document.getElementById("entries");
+      const entries = getEntries();
+
+      container.replaceChildren();
+
+      if (!entries.length) {
+        container.appendChild(
+          buatElemen("p", "Belum ada kiriman.", "empty")
+        );
+        return;
+      }
+
+      entries.forEach(entry => {
+        const card = buatElemen("article", undefined, "entry");
+        const heading = buatElemen("h3", entry.type);
+        const meta = buatElemen(
+          "small",
+          `${entry.createdAt} • ${entry.name} • Kelas ${entry.studentClass}`
+        );
+        const topic = buatElemen("p", entry.topic);
+        const message = buatElemen("p", entry.message);
+        const deleteButton = buatElemen("button", "Hapus kiriman", "danger");
+
+        deleteButton.type = "button";
+        deleteButton.addEventListener("click", () => deleteEntry(entry.id));
+
+        card.append(heading, meta, topic, message, deleteButton);
+        container.appendChild(card);
+      });
+    }
+
+    function deleteEntry(id) {
+      if (!confirm("Hapus kiriman ini?")) return;
+
+      const updated = getEntries().filter(entry => entry.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      showDashboard();
+    }
+
+    function exportCSV() {
+      const entries = getEntries();
+
+      if (!entries.length) {
+        alert("Belum ada data untuk diekspor.");
+        return;
+      }
+
+      const escapeCSV = value =>
+        '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+      const rows = [
+        ["Jenis", "Tanggal", "Nama/Inisial", "Kelas", "Topik/Perasaan", "Isi"],
+        ...entries.map(entry => [
+          entry.type,
+          entry.createdAt,
+          entry.name,
+          entry.studentClass,
+          entry.topic,
+          entry.message
+        ])
+      ];
+
+      const csv = "\uFEFF" +
+        rows.map(row => row.map(escapeCSV).join(",")).join("\r\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "data-bk-friendly.csv";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportButton")
+      .addEventListener("click", exportCSV);
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem("bkLoggedIn");
+      document.getElementById("loginArea").hidden = false;
+      document.getElementById("dashboardArea").hidden = true;
+      document.getElementById("loginForm").reset();
+    });
+
+    if (sessionStorage.getItem("bkLoggedIn") === "true") {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>
